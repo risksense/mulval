@@ -1,5 +1,69 @@
-# MulVAL
-###Multi host, multi stage Vulnerability Analysis tool
+# MulVAL: Modernized Vulnerability Analysis
+
+MulVAL is an open-source tool for automated vulnerability analysis. This is a fork of [risksense/mulval](https://github.com/risksense/mulval) updated with a **Web Dashboard**, a high-performance **Parallel NVD Sync**, and full **Docker containerization**.
+
+![MulVAL Modern Dashboard](media/screenshot.png)
+
+---
+
+## 🚀 Quick Start (Web Dashboard)
+
+The easiest way to use MulVAL is through the interactive web interface.
+
+### 1. Clone and Build
+```bash
+git clone https://github.com/R3verseIN/mulval
+cd mulval
+docker build -t mulval-workbench .
+```
+
+### 2. Launch the Dashboard
+```bash
+docker run --rm -p 8080:8080 -v $(pwd)/output:/output mulval-workbench --web
+```
+Visit **http://localhost:8080** to edit Datalog files and view attack graphs in real-time.
+
+### 3. Modern NVD Sync
+The build process automatically populates a local MySQL database with vulnerability data from 2002 to the current year using a high-performance, multithreaded Python engine. The dashboard automatically resolves CVE properties from this database.
+
+---
+
+## 🐳 CLI Usage (Original Docker Logic)
+
+### 1. Build the Image
+```bash
+docker build -t mulval-ubuntu .
+```
+
+### 2. Run an Analysis
+Mount your input files and a local output directory to the container. The container automatically directs all generated artifacts to the `/output` mount.
+
+```bash
+# Create a directory for results
+mkdir -p output
+
+# Run MulVAL on a test case
+docker run --rm \
+  -v $(pwd)/testcases:/input \
+  -v $(pwd)/output:/output \
+  mulval-ubuntu /input/3host/input.P -v
+```
+
+### 3. View Results
+The tool generates several output files in the `/output` directory:
+- `AttackGraph.pdf`: Visual attack graph (PDF format)
+- `AttackGraph.svg`: Interactive/Scalable attack graph (SVG format)
+- `AttackGraph.dot`: Graphviz source file
+- `mulval_console.log`: Full execution logs
+- **AttackGraph.txt**: Textual representation.
+- **AttackGraph.xml**: XML representation.
+- **VERTICES.CSV / ARCS.CSV**: Raw graph data.
+
+The `output/` directory is included in `.gitignore` to keep your repository clean.
+
+---
+
+## Original Documentation
 
 To run MulVAL, you need to install the XSB logic engine from http://xsb.sourceforge.net/
 You will also need to check whether GraphViz is already installed on your system by typing
